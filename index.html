@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier web : inscription à la médiathèque (exercice)</title>
+<meta name="claude:search" content="Page d’exercice en français pour une formation à l’accessibilité web. Le participant tente de s’inscrire à un atelier dans une médiathèque fictive, sans souris, avec un zoom à 200 % puis en noir et blanc. Une version 1 avec des obstacles volontaires et une version 2 corrigée se comparent avec deux boutons.">
+<style>
+html{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,"Segoe UI",Arial,sans-serif;color:#001D47;background:#fff;font-size:16px;line-height:1.5}
+.bar{background:#001D47;color:#fff;padding:14px 20px}
+.bar p{margin:0 0 10px}
+.bar .grp{display:flex;flex-wrap:wrap;gap:10px}
+.bar button{font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.bar button[aria-pressed=true]{background:#fff;color:#001D47}
+.bar button:focus-visible{outline:3px solid #FFD54A;outline-offset:3px}
+.gris{filter:grayscale(1)}
+[hidden]{display:none!important}
+/* ---------- VERSION 1 : défauts volontaires ---------- */
+.v1{width:1240px;margin:0 auto;padding:20px}
+.cut{overflow:hidden}
+.v1 *{outline:none!important}
+.v1 .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:12px}
+.v1 .logo,.v2 .logo{font-size:24px;font-weight:700}
+.v1 .top span{margin-left:28px;cursor:pointer}
+.v1 .promo{background:#EEF3FB;margin:18px 0;padding:18px;font-size:20px;height:66px;overflow:hidden}
+.v1 .pale{color:#B4BAC4}
+.v1 .cards{display:flex;gap:20px}
+.v1 .cards>div,.v2 .cards>li{flex:1;border:1px solid #ddd;border-radius:10px;padding:16px}
+.v1 a{color:#176AE6}
+.v1 .form{display:flex;gap:130px;margin-top:24px}
+.v1 .col{width:330px}
+.v1 .f{display:block;margin:12px 0 4px}
+.v1 .req{color:#D32020}
+.v1 input{width:100%;height:42px;border:1px solid #B4BAC4;border-radius:6px;font:inherit;padding:0 10px}
+.v1 .slots{display:flex;gap:10px}
+.v1 .slot{width:86px;height:52px;line-height:52px;text-align:center;border-radius:6px;color:#fff;cursor:pointer}
+.v1 .ok{background:#4E8B4E}.v1 .ko{background:#B85F5F}
+.v1 .sel{box-shadow:0 0 0 4px #001D47}
+.v1 button{height:50px;width:220px;border:0;border-radius:6px;background:#176AE6;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.v1 .err{color:#D32020;min-height:26px}
+.v1 .bad{border-color:#D32020}
+/* ---------- VERSION 2 : corrigée ---------- */
+.v2{max-width:1100px;margin:0 auto;padding:20px}
+.v2 :focus-visible{outline:3px solid #B4235F;outline-offset:3px}
+.v2 .top{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;border-bottom:1px solid #6B7A90;padding-bottom:12px}
+.v2 nav ul,.v2 .cards{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.v2 a{color:#0F56C4}
+.v2 .promo{background:#EEF3FB;margin:18px 0;padding:18px;font-size:20px}
+.v2 .cards{gap:20px}.v2 .cards>li{flex:1 1 250px;border-color:#6B7A90}
+.v2 h3{margin:0 0 6px}
+.v2 form{max-width:560px}
+.v2 label.f{display:block;margin:16px 0 4px;font-weight:600}
+.v2 .aide{display:block;font-weight:400}
+.v2 input[type=text],.v2 input[type=email]{width:100%;min-height:44px;border:2px solid #4E6A92;border-radius:6px;font:inherit;padding:6px 10px}
+.v2 input[aria-invalid=true]{border-color:#B00020;border-width:3px}
+.v2 .msg{color:#B00020;font-weight:600;margin:4px 0 0}
+.v2 fieldset{border:2px solid #4E6A92;border-radius:8px;margin:20px 0;padding:10px 16px}
+.v2 legend{font-weight:600;padding:0 6px}
+.v2 .r{display:flex;align-items:center;gap:10px;min-height:44px}
+.v2 .r input{width:22px;height:22px}
+.v2 button{min-height:50px;padding:8px 26px;border:0;border-radius:6px;background:#176AE6;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.fin{border:3px solid #1B6B3A;border-radius:10px;padding:14px 18px;font-weight:600;margin-top:18px}
+</style>
+</head>
+<body>
+<section class="bar" aria-label="Commandes de l’exercice">
+  <p><strong>Exercice de formation.</strong> La médiathèque est fictive. Rien n’est envoyé ni enregistré : utilisez un nom et une adresse inventés.</p>
+  <div class="grp">
+    <button type="button" id="b1" aria-pressed="true">Version 1</button>
+    <button type="button" id="b2" aria-pressed="false">Version 2</button>
+    <button type="button" id="bg" aria-pressed="false">Noir et blanc</button>
+    <button type="button" id="br">Recommencer</button>
+  </div>
+</section>
+
+<div id="zone">
+<div class="cut" id="p1"><div class="v1">
+  <div class="top"><div class="logo">Médiathèque des Tilleuls</div><div><span>Catalogue</span><span>Ateliers</span><span>Horaires</span><span>Contact</span></div></div>
+  <div class="promo" id="promo"></div>
+  <div class="logo">Nos ateliers</div>
+  <p class="pale">Gratuits, sur inscription. Les places sont limitées et réservées pendant 15 minutes.</p>
+  <div class="cards">
+    <div><b>Atelier photo</b><p class="pale">Samedi, salle Bleue. Apportez votre appareil ou votre téléphone.</p><a href="#" data-x>Cliquez ici</a></div>
+    <div><b>Atelier podcast</b><p class="pale">Mercredi, studio. Matériel fourni.</p><a href="#" data-x>Cliquez ici</a></div>
+    <div><b>Atelier reliure</b><p class="pale">Vendredi, salle Verte. Dès 12 ans.</p><a href="#" data-x>Cliquez ici</a></div>
+  </div>
+  <div class="logo" style="margin-top:26px">Inscription à l’atelier photo</div>
+  <div class="form">
+    <div class="col">
+      <span class="f req">Nom</span><input id="n1" autocomplete="off">
+      <span class="f req">Adresse e-mail</span><input id="e1" autocomplete="off">
+      <span class="f">Téléphone</span><input autocomplete="off">
+    </div>
+    <div class="col">
+      <span class="f req">Places</span><input id="q1" autocomplete="off">
+      <span class="f req">Horaire</span>
+      <div class="slots"><div class="slot ko" data-s="0">10 h</div><div class="slot ok" data-s="1">14 h</div><div class="slot ko" data-s="0">16 h</div></div>
+    </div>
+    <div class="col" style="padding-top:36px"><div class="err" id="err1"></div><button type="button" id="ok1">Valider</button></div>
+  </div>
+  <div class="fin" id="fin1" hidden>Mission réussie : vous êtes inscrit à l’atelier photo de 14 h.</div>
+</div></div>
+
+<div id="p2" hidden><div class="v2">
+  <header class="top"><div class="logo">Médiathèque des Tilleuls</div>
+    <nav aria-label="Menu principal"><ul><li><a href="#" data-x>Catalogue</a></li><li><a href="#" data-x>Ateliers</a></li><li><a href="#" data-x>Horaires</a></li><li><a href="#" data-x>Contact</a></li></ul></nav></header>
+  <main>
+  <h1>Nos ateliers</h1>
+  <p class="promo">La médiathèque ferme à 17 h le vendredi.</p>
+  <p>Gratuits, sur inscription. Les places sont limitées.</p>
+  <ul class="cards">
+    <li><h2 style="font-size:18px;margin:0 0 6px">Atelier photo</h2><p>Samedi, salle Bleue. Apportez votre appareil ou votre téléphone.</p><a href="#nom" data-f>S’inscrire à l’atelier photo</a></li>
+    <li><h2 style="font-size:18px;margin:0 0 6px">Atelier podcast</h2><p>Mercredi, studio. Matériel fourni.</p><a href="#" data-x>Découvrir l’atelier podcast</a></li>
+    <li><h2 style="font-size:18px;margin:0 0 6px">Atelier reliure</h2><p>Vendredi, salle Verte. Dès 12 ans.</p><a href="#" data-x>Découvrir l’atelier reliure</a></li>
+  </ul>
+  <h2>Inscription à l’atelier photo</h2>
+  <form id="f2" novalidate>
+    <p>Tous les champs sont obligatoires, sauf le téléphone.</p>
+    <label class="f" for="nom">Nom</label><input type="text" id="nom" autocomplete="off" required aria-describedby="m-nom"><p class="msg" id="m-nom"></p>
+    <label class="f" for="mail">Adresse e-mail <span class="aide">Exemple : nom@exemple.lu</span></label><input type="email" id="mail" autocomplete="off" required aria-describedby="m-mail"><p class="msg" id="m-mail"></p>
+    <label class="f" for="tel">Téléphone (facultatif)</label><input type="text" id="tel" autocomplete="off">
+    <label class="f" for="nb">Nombre de places <span class="aide">Un chiffre, de 1 à 4</span></label><input type="text" id="nb" inputmode="numeric" autocomplete="off" required aria-describedby="m-nb"><p class="msg" id="m-nb"></p>
+    <fieldset id="fs" aria-describedby="m-h"><legend>Horaire</legend>
+      <div class="r"><input type="radio" name="h" id="h10" disabled><label for="h10">10 h : complet</label></div>
+      <div class="r"><input type="radio" name="h" id="h14"><label for="h14">14 h : disponible</label></div>
+      <div class="r"><input type="radio" name="h" id="h16" disabled><label for="h16">16 h : complet</label></div>
+      <p class="msg" id="m-h"></p></fieldset>
+    <button type="submit">Confirmer mon inscription</button>
+  </form>
+  <div role="status"><p class="fin" id="fin2" hidden>Mission réussie : vous êtes inscrit à l’atelier photo de 14 h.</p></div>
+  </main>
+</div></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const msgs=['La médiathèque ferme à 17 h le vendredi','Nouveau : prêt de liseuses pour les abonnés','Rencontre avec une illustratrice jeudi soir'];let k=0;
+const tour=()=>{$('promo').textContent=msgs[k++%3]};tour();setInterval(tour,2500);
+function vue(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('b1').setAttribute('aria-pressed',n===1);$('b2').setAttribute('aria-pressed',n===2)}
+$('b1').onclick=()=>vue(1);$('b2').onclick=()=>vue(2);
+$('bg').onclick=()=>{const g=$('zone').classList.toggle('gris');$('bg').setAttribute('aria-pressed',g)};
+document.querySelectorAll('[data-x]').forEach(a=>a.onclick=e=>e.preventDefault());
+document.querySelector('[data-f]').onclick=e=>{e.preventDefault();$('nom').focus()};
+let h=null;
+document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');h=s.dataset.s==='1'});
+const mail=v=>/^\S+@\S+\.\S+$/.test(v), nb=v=>/^[1-4]$/.test(v.trim());
+$('ok1').onclick=()=>{const t=[['n1',v=>v.trim()],['e1',mail],['q1',nb]];let ok=true;
+  t.forEach(([i,f])=>{const b=!f($(i).value);$(i).classList.toggle('bad',b);if(b)ok=false});if(!h)ok=false;
+  $('err1').textContent=ok?'':'Erreur';$('fin1').hidden=!ok};
+$('f2').onsubmit=e=>{e.preventDefault();let first=null;
+  const c=(i,m,bad,txt)=>{$(m).textContent=bad?txt:'';if(i!=='h14')$(i).setAttribute('aria-invalid',bad);if(bad&&!first)first=$(i)};
+  c('nom','m-nom',!$('nom').value.trim(),'Indiquez votre nom.');
+  c('mail','m-mail',!mail($('mail').value),'Indiquez une adresse complète, par exemple nom@exemple.lu.');
+  c('nb','m-nb',!nb($('nb').value),'Indiquez un chiffre de 1 à 4.');
+  c('h14','m-h',!$('h14').checked,'Choisissez un horaire disponible.');
+  $('fin2').hidden=!!first;if(first)first.focus()};
+$('br').onclick=()=>{document.querySelectorAll('#zone input').forEach(i=>{if(i.type==='radio')i.checked=false;else i.value='';i.classList.remove('bad');i.removeAttribute('aria-invalid')});
+  document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));h=null;$('err1').textContent='';document.querySelectorAll('.msg').forEach(m=>m.textContent='');$('fin1').hidden=$('fin2').hidden=true};
+</script>
+</body>
+</html>
